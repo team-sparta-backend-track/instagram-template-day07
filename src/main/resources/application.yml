@@ -22,11 +22,13 @@ spring:
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
-      ddl-auto: update
+      ddl-auto: create
     properties:
       hibernate:
         format_sql: false
         show_sql: false
+        # [과제 1 예시답안] 지연 로딩 시 프록시 객체를 이 숫자만큼 IN 쿼리로 한 방에 묶어서 가져옵니다!
+        default_batch_fetch_size: 100
     defer-datasource-initialization: true
 
 #mybatis:
