@@ -1,6 +1,7 @@
 package com.example.instagramclone.domain.post.dto.response;
 
 import com.example.instagramclone.domain.post.entity.Post;
+import com.example.instagramclone.domain.post.entity.PostImage;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -18,14 +19,14 @@ public record PostResponse(
         int commentCount
 ) {
     // Entity -> DTO 변환 정적 팩토리 메서드
-    public static PostResponse from(Post post) {
+    public static PostResponse of(Post post, List<PostImage> postImages) {
         return new PostResponse(
                 post.getId(),
                 post.getContent(),
                 post.getWriter().getUsername(),
                 post.getWriter().getProfileImageUrl(),
                 // 자식인 PostImage 리스트도 잊지 말고 PostImageResponse DTO로 싹 다 갈아입힙니다.
-                post.getImages().stream()
+                postImages.stream()
                         .map(PostImageResponse::from)
                         .toList(),
                 post.getCreatedAt(),
